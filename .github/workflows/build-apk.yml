@@ -37,6 +37,8 @@ jobs:
         run: chmod +x ./android/gradlew
 
       - name: Build Debug APK
+        env:
+          GRADLE_OPTS: "-Xmx3072m -XX:+UseParallelGC"
         run: cd android && ./gradlew assembleDebug --no-daemon --stacktrace
 
       - name: Upload APK
