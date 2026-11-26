@@ -36,9 +36,16 @@ jobs:
       - name: Make gradlew executable
         run: chmod +x ./android/gradlew
 
+      - name: Configure Gradle low-memory mode
+        run: |
+          cat >> android/gradle.properties << 'EOF'
+          org.gradle.jvmargs=-Xmx2048m -XX:MaxMetaspaceSize=512m -XX:+UseParallelGC -XX:-UseGCOverheadLimit
+          org.gradle.daemon=false
+          org.gradle.parallel=false
+          org.gradle.workers.max=1
+          EOF
+
       - name: Build Debug APK
-        env:
-          GRADLE_OPTS: "-Xmx3072m -XX:+UseParallelGC"
         run: cd android && ./gradlew assembleDebug --no-daemon --stacktrace
 
       - name: Upload APK
